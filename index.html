@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tasca do Bairro — Menu Digital</title>
+<meta name="description" content="Menu digital da Tasca do Bairro: entradas, pratos do dia, sobremesas e bebidas, com preços e alergénios. Exemplo de menu QR feito por MenuQR Portugal.">
+<meta name="theme-color" content="#7a2e1d">
+<meta property="og:title" content="Tasca do Bairro — Menu Digital">
+<meta property="og:description" content="Veja o menu no telemóvel: pratos do dia, preços e alergénios. Exemplo MenuQR Portugal.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237a2e1d'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle' fill='%23fff6ea' font-family='Georgia'%3ET%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#fbf6ee; --card:#ffffff; --ink:#2b211b; --muted:#7a6a5e;
+    --brand:#7a2e1d; --brand-2:#a8442b; --accent:#d9a441; --line:#ecdfcf;
+    --chip:#f4ebdd; --shadow:0 6px 20px rgba(80,45,25,.08);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.45}
+  .wrap{max-width:560px;margin:0 auto;padding:0 16px}
+  a{color:inherit}
+
+  /* Header */
+  header.hero{background:linear-gradient(160deg,#8a3522 0%,#6b2718 60%,#4f1c11 100%);color:#fff6ea;padding:28px 0 64px;position:relative;overflow:hidden}
+  header.hero::after{content:"";position:absolute;inset:auto -40px -70px auto;width:220px;height:220px;border-radius:50%;background:rgba(217,164,65,.18)}
+  header.hero::before{content:"";position:absolute;left:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,246,234,.06)}
+  .brand-row{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+  .logo{width:56px;height:56px;border-radius:16px;background:#fff6ea;color:var(--brand);display:grid;place-items:center;font-family:Georgia,"Times New Roman",serif;font-size:30px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.18);flex:none}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:30px;margin:0;letter-spacing:.2px}
+  .tagline{margin:2px 0 0;color:#f3dcc4;font-size:15px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative;z-index:1}
+  .meta span{background:rgba(255,246,234,.14);border:1px solid rgba(255,246,234,.22);padding:5px 10px;border-radius:999px;font-size:13px}
+  .demo-note{margin:14px 0 0;font-size:12.5px;color:#f3dcc4;position:relative;z-index:1}
+
+  /* Quick actions */
+  .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:-40px;position:relative;z-index:2}
+  .actions a{background:var(--card);border-radius:16px;box-shadow:var(--shadow);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;font-size:13.5px;font-weight:600;border:1px solid var(--line);transition:transform .15s ease}
+  .actions a:active{transform:scale(.97)}
+  .actions .ico{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:18px}
+  .ico.call{background:#f6e6dc}.ico.wa{background:#dcf5e4}.ico.map{background:#e3edf8}
+
+  /* Tabs */
+  nav.tabs{position:sticky;top:0;z-index:10;background:rgba(251,246,238,.94);backdrop-filter:saturate(160%) blur(8px);-webkit-backdrop-filter:saturate(160%) blur(8px);margin-top:18px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .tabs-inner{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 16px;max-width:560px;margin:0 auto}
+  .tabs-inner::-webkit-scrollbar{display:none}
+  .tab{flex:1 1 auto;min-width:0;text-align:center;white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 6px;font-size:13.5px;font-weight:600;cursor:pointer;transition:all .15s ease}
+  .tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff6ea;box-shadow:0 4px 12px rgba(122,46,29,.25)}
+
+  /* Sections */
+  main{padding-bottom:24px}
+  section.cat{padding-top:18px}
+  .cat-head{display:flex;align-items:baseline;justify-content:space-between;margin:4px 2px 12px}
+  .cat-head h2{font-family:Georgia,"Times New Roman",serif;font-size:24px;margin:0}
+  .cat-head small{color:var(--muted);font-size:13px}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 13px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;box-shadow:0 2px 8px rgba(80,45,25,.04)}
+  .item h3{margin:0;font-size:16.5px;font-weight:700}
+  .price{font-weight:800;color:var(--brand);font-size:16.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .desc{grid-column:1 / -1;margin:2px 0 0;color:#5d4f45;font-size:14px}
+  .badges{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .badge{font-size:11.5px;background:var(--chip);color:#6b5644;border-radius:999px;padding:3px 8px;border:1px solid #eadcc8}
+  .badge.tag{background:#fff3d6;color:#7a5410;border-color:#f0dca8;font-weight:600}
+  .badge.veg{background:#e4f3e6;color:#256b34;border-color:#cbe6cf;font-weight:600}
+  .note{font-size:12.5px;color:var(--muted);margin:14px 2px 0}
+
+  /* QR card */
+  .qr-section{margin-top:28px}
+  .qr-section h2{font-family:Georgia,"Times New Roman",serif;font-size:22px;margin:0 2px 6px}
+  .qr-section p.lead{margin:0 2px 14px;color:var(--muted);font-size:14px}
+  .table-card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:22px 18px 18px;text-align:center;position:relative;overflow:hidden}
+  .table-card::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(90deg,var(--brand) 0 22px,#fff6ea 22px 30px,var(--accent) 30px 52px,#fff6ea 52px 60px)}
+  .table-card .tc-kicker{margin:8px 0 0;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--brand-2);font-weight:700}
+  .table-card h3{font-family:Georgia,"Times New Roman",serif;font-size:26px;margin:4px 0 2px}
+  .table-card .tc-sub{margin:0 0 12px;color:var(--muted);font-size:14px}
+  .qr-box{display:inline-block;padding:10px;border:2px solid var(--ink);border-radius:14px;background:#fff}
+  .qr-box svg{display:block;width:190px;height:190px}
+  .table-card .tc-cta{margin:12px 0 0;font-weight:700;font-size:16px}
+  .table-card .tc-url{margin:4px 0 0;font-size:12.5px;color:var(--muted);word-break:break-all}
+  .qr-actions{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+  .btn{border:1px solid var(--brand);background:var(--brand);color:#fff6ea;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none}
+  .btn.ghost{background:#fff;color:var(--brand)}
+
+  footer{margin-top:30px;padding:22px 16px 30px;text-align:center;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  footer strong{color:var(--ink)}
+  footer .small{font-size:12px;margin-top:6px}
+
+  @media (min-width:600px){ h1{font-size:34px} }
+
+  @media print{
+    body{background:#fff}
+    header.hero,.actions,nav.tabs,main section.cat,.qr-section h2,.qr-section p.lead,.qr-actions,footer,.demo-note{display:none !important}
+    .qr-section{margin:0}
+    .table-card{box-shadow:none;border:1px solid #ccc;max-width:360px;margin:20px auto}
+    .qr-box svg{width:240px;height:240px}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand-row">
+      <div class="logo" aria-hidden="true">T</div>
+      <div>
+        <h1>Tasca do Bairro</h1>
+        <p class="tagline">Cozinha portuguesa tradicional · Menu Digital</p>
+      </div>
+    </div>
+    <div class="meta">
+      <span>📍 Rua do Bairro, Lisboa</span>
+      <span>🕛 Ter–Dom · 12h00–15h00 · 19h00–22h30</span>
+      <span>🍽️ Prato do dia desde 9,50 €</span>
+    </div>
+    <p class="demo-note">Exemplo demonstrativo criado pela MenuQR Portugal. A Tasca do Bairro é um restaurante fictício.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="actions" aria-label="Contactos rápidos">
+    <a href="tel:+351210000000" aria-label="Ligar para a Tasca do Bairro (número de exemplo)"><span class="ico call" aria-hidden="true">📞</span>Ligar</a>
+    <a href="https://wa.me/351210000000?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20uma%20mesa." target="_blank" rel="noopener" aria-label="Enviar WhatsApp (número de exemplo)"><span class="ico wa" aria-hidden="true">💬</span>WhatsApp</a>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=Lisboa%20Portugal" target="_blank" rel="noopener" aria-label="Ver no mapa"><span class="ico map" aria-hidden="true">🗺️</span>Ver no Mapa</a>
+  </div>
+</div>
+
+<nav class="tabs" aria-label="Categorias do menu">
+  <div class="tabs-inner" role="tablist">
+    <button class="tab" role="tab" id="tab-entradas" aria-controls="entradas" aria-selected="true" data-target="entradas">Entradas</button>
+    <button class="tab" role="tab" id="tab-pratos" aria-controls="pratos" aria-selected="false" data-target="pratos">Pratos do Dia</button>
+    <button class="tab" role="tab" id="tab-sobremesas" aria-controls="sobremesas" aria-selected="false" data-target="sobremesas">Sobremesas</button>
+    <button class="tab" role="tab" id="tab-bebidas" aria-controls="bebidas" aria-selected="false" data-target="bebidas">Bebidas</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="cat" id="entradas" role="tabpanel" aria-labelledby="tab-entradas">
+    <div class="cat-head"><h2>Entradas</h2><small>Para começar</small></div>
+
+    <article class="item">
+      <h3>Pão, manteiga e azeitonas</h3><div class="price">2,00 €</div>
+      <p class="desc">Pão alentejano ainda morno, manteiga e azeitonas temperadas da casa.</p>
+      <div class="badges"><span class="badge">Glúten</span><span class="badge">Leite</span></div>
+    </article>
+    <article class="item">
+      <h3>Peixinhos da horta</h3><div class="price">5,50 €</div>
+      <p class="desc">Feijão-verde em polme leve, frito e estaladiço, com flor de sal.</p>
+      <div class="badges"><span class="badge veg">Vegetariano</span><span class="badge">Glúten</span><span class="badge">Ovos</span></div>
+    </article>
+    <article class="item">
+      <h3>Ameijoas à Bulhão Pato</h3><div class="price">9,50 €</div>
+      <p class="desc">Ameijoas salteadas em azeite, alho e coentros, com um toque de limão.</p>
+      <div class="badges"><span class="badge tag">Sugestão da casa</span><span class="badge">Moluscos</span></div>
+    </article>
+    <article class="item">
+      <h3>Chouriço assado</h3><div class="price">6,00 €</div>
+      <p class="desc">Chouriço de porco preto assado à mesa, servido com pão.</p>
+      <div class="badges"><span class="badge">Glúten</span></div>
+    </article>
+    <article class="item">
+      <h3>Salada de polvo</h3><div class="price">8,50 €</div>
+      <p class="desc">Polvo cozido, cebola roxa, pimentos e batata, temperado com azeite e vinagre.</p>
+      <div class="badges"><span class="badge">Moluscos</span></div>
+    </article>
+    <article class="item">
+      <h3>Queijo da Serra com doce de abóbora</h3><div class="price">7,50 €</div>
+      <p class="desc">Fatias de queijo da Serra da Estrela com doce de abóbora e nozes.</p>
+      <div class="badges"><span class="badge veg">Vegetariano</span><span class="badge">Leite</span><span class="badge">Frutos de casca rija</span></div>
+    </article>
+  </section>
+
+  <section class="cat" id="pratos" role="tabpanel" aria-labelledby="tab-pratos" hidden>
+    <div class="cat-head"><h2>Pratos do Dia</h2><small>Cozinha da avó</small></div>
+
+    <article class="item">
+      <h3>Bacalhau à Brás</h3><div class="price">12,50 €</div>
+      <p class="desc">Bacalhau desfiado com batata palha, ovos e azeitonas pretas.</p>
+      <div class="badges"><span class="badge tag">O mais pedido</span><span class="badge">Peixe</span><span class="badge">Ovos</span></div>
+    </article>
+    <article class="item">
+      <h3>Bacalhau com natas</h3><div class="price">13,00 €</div>
+      <p class="desc">Bacalhau gratinado no forno com natas, cebola e batata, com crosta dourada.</p>
+      <div class="badges"><span class="badge">Peixe</span><span class="badge">Leite</span><span class="badge">Glúten</span></div>
+    </article>
+    <article class="item">
+      <h3>Arroz de pato no forno</h3><div class="price">12,00 €</div>
+      <p class="desc">Arroz malandrinho de pato, gratinado com chouriço por cima.</p>
+    </article>
+    <article class="item">
+      <h3>Bitoque com ovo a cavalo</h3><div class="price">11,50 €</div>
+      <p class="desc">Bife de vaca com molho de alho, ovo estrelado, batatas fritas e arroz.</p>
+      <div class="badges"><span class="badge">Ovos</span></div>
+    </article>
+    <article class="item">
+      <h3>Polvo à lagareiro</h3><div class="price">16,50 €</div>
+      <p class="desc">Polvo assado no forno com batatas a murro, alho e azeite em abundância.</p>
+      <div class="badges"><span class="badge tag">Sugestão da casa</span><span class="badge">Moluscos</span></div>
+    </article>
+    <article class="item">
+      <h3>Carne de porco à alentejana</h3><div class="price">13,50 €</div>
+      <p class="desc">Porco marinado em vinha-d'alhos com amêijoas, batata frita e coentros.</p>
+      <div class="badges"><span class="badge">Moluscos</span></div>
+    </article>
+    <article class="item">
+      <h3>Secretos de porco preto</h3><div class="price">14,00 €</div>
+      <p class="desc">Secretos grelhados com migas de espargos e batata frita.</p>
+      <div class="badges"><span class="badge">Glúten</span></div>
+    </article>
+    <article class="item">
+      <h3>Açorda de marisco</h3><div class="price">13,50 €</div>
+      <p class="desc">Açorda cremosa de camarão e amêijoas, com coentros e ovo escalfado.</p>
+      <div class="badges"><span class="badge">Glúten</span><span class="badge">Crustáceos</span><span class="badge">Moluscos</span><span class="badge">Ovos</span></div>
+    </article>
+    <p class="note">Prato do dia ao almoço, de terça a sexta: sopa, prato, bebida e café — 9,50 €. Pergunte ao empregado pelo prato de hoje.</p>
+  </section>
+
+  <section class="cat" id="sobremesas" role="tabpanel" aria-labelledby="tab-sobremesas" hidden>
+    <div class="cat-head"><h2>Sobremesas</h2><small>Feitas na casa</small></div>
+
+    <article class="item">
+      <h3>Pastel de nata</h3><div class="price">1,60 €</div>
+      <p class="desc">Massa folhada estaladiça com creme de ovos, polvilhado com canela.</p>
+      <div class="badges"><span class="badge">Glúten</span><span class="badge">Ovos</span><span class="badge">Leite</span></div>
+    </article>
+    <article class="item">
+      <h3>Pudim de ovos</h3><div class="price">3,50 €</div>
+      <p class="desc">Pudim caseiro com calda de caramelo.</p>
+      <div class="badges"><span class="badge">Ovos</span><span class="badge">Leite</span></div>
+    </article>
+    <article class="item">
+      <h3>Arroz doce</h3><div class="price">3,00 €</div>
+      <p class="desc">Arroz doce cremoso com canela e casca de limão.</p>
+      <div class="badges"><span class="badge">Leite</span></div>
+    </article>
+    <article class="item">
+      <h3>Leite-creme queimado</h3><div class="price">3,80 €</div>
+      <p class="desc">Creme de ovos com crosta de açúcar queimado na hora.</p>
+      <div class="badges"><span class="badge">Ovos</span><span class="badge">Leite</span></div>
+    </article>
+    <article class="item">
+      <h3>Mousse de chocolate</h3><div class="price">3,80 €</div>
+      <p class="desc">Mousse de chocolate negro, leve e intensa.</p>
+      <div class="badges"><span class="badge">Ovos</span><span class="badge">Leite</span><span class="badge">Soja</span></div>
+    </article>
+    <article class="item">
+      <h3>Tarte de amêndoa do Algarve</h3><div class="price">4,00 €</div>
+      <p class="desc">Tarte húmida de amêndoa, servida com uma bola de gelado.</p>
+      <div class="badges"><span class="badge">Frutos de casca rija</span><span class="badge">Ovos</span><span class="badge">Leite</span></div>
+    </article>
+  </section>
+
+  <section class="cat" id="bebidas" role="tabpanel" aria-labelledby="tab-bebidas" hidden>
+    <div class="cat-head"><h2>Bebidas</h2><small>Frescas e da casa</small></div>
+
+    <article class="item">
+      <h3>Água 50 cl</h3><div class="price">1,20 €</div>
+      <p class="desc">Natural ou com gás.</p>
+    </article>
+    <article class="item">
+      <h3>Imperial</h3><div class="price">1,80 €</div>
+      <p class="desc">Fino bem tirado, servido fresco.</p>
+      <div class="badges"><span class="badge">Glúten</span></div>
+    </article>
+    <article class="item">
+      <h3>Vinho da casa (copo)</h3><div class="price">2,00 €</div>
+      <p class="desc">Tinto ou branco, da região de Lisboa.</p>
+      <div class="badges"><span class="badge">Sulfitos</span></div>
+    </article>
+    <article class="item">
+      <h3>Vinho verde (copo)</h3><div class="price">2,80 €</div>
+      <p class="desc">Branco leve e fresco, ideal com peixe e marisco.</p>
+      <div class="badges"><span class="badge">Sulfitos</span></div>
+    </article>
+    <article class="item">
+      <h3>Sangria da casa (jarro 1 L)</h3><div class="price">12,00 €</div>
+      <p class="desc">Vinho tinto, fruta da época e um toque de canela.</p>
+      <div class="badges"><span class="badge">Sulfitos</span></div>
+    </article>
+    <article class="item">
+      <h3>Sumo de laranja natural</h3><div class="price">3,00 €</div>
+      <p class="desc">Espremido na hora.</p>
+    </article>
+    <article class="item">
+      <h3>Café</h3><div class="price">0,90 €</div>
+      <p class="desc">Bica curta ou cheia.</p>
+    </article>
+    <article class="item">
+      <h3>Galão</h3><div class="price">1,60 €</div>
+      <p class="desc">Café com leite em copo alto.</p>
+      <div class="badges"><span class="badge">Leite</span></div>
+    </article>
+  </section>
+
+  <p class="note">Os preços incluem IVA. Se tiver alguma alergia ou intolerância alimentar, informe o empregado antes de pedir.</p>
+
+  <section class="qr-section" id="qr">
+    <h2>O QR code nas suas mesas</h2>
+    <p class="lead">É este o cartão que fica em cada mesa. O cliente aponta a câmara do telemóvel e o menu abre logo, sem instalar nada.</p>
+    <div class="table-card">
+      <p class="tc-kicker">Bem-vindo à</p>
+      <h3>Tasca do Bairro</h3>
+      <p class="tc-sub">Menu Digital</p>
+      <div class="qr-box">
+        <svg role="img" aria-label="Código QR do menu digital da Tasca do Bairro" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31 31" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h31v31H0z"/><path stroke="#000000" d="M1 1.5h7m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h7M1 2.5h1m5 0h1m1 0h2m2 0h4m1 0h2m1 0h1m1 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m2 0h1m2 0h3m3 0h1m3 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h1m5 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m3 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m3 0h4m2 0h2m2 0h1m1 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h1m7 0h2m2 0h1M1 9.5h1m1 0h2m1 0h3m1 0h5m1 0h1m4 0h1m1 0h1m2 0h1m1 0h2M1 10.5h6m1 0h1m3 0h1m1 0h5m3 0h4m3 0h1M1 11.5h2m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m1 0h4m1 0h2m1 0h1m1 0h2M1 12.5h3m1 0h1m2 0h2m2 0h4m3 0h1m2 0h1m6 0h1M3 13.5h1m3 0h3m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m3 0h2M1 14.5h2m1 0h2m2 0h2m2 0h1m1 0h1m4 0h1m2 0h1m4 0h3M1 15.5h2m1 0h2m1 0h1m1 0h5m2 0h1m4 0h1m1 0h3m1 0h3M1 16.5h1m3 0h1m3 0h2m2 0h1m1 0h1m2 0h2m1 0h2m2 0h1m2 0h1M1 17.5h1m4 0h6m4 0h3m2 0h1m3 0h2m1 0h1M8 18.5h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h3m1 0h3M1 19.5h1m1 0h1m3 0h1m1 0h1m1 0h1m2 0h1m1 0h4m1 0h1m1 0h3m1 0h1M6 20.5h1m1 0h3m3 0h1m4 0h1m1 0h1m2 0h1m2 0h1M2 21.5h4m1 0h2m1 0h2m2 0h3m3 0h8M9 22.5h1m3 0h2m1 0h3m1 0h2m3 0h5M1 23.5h7m1 0h1m2 0h4m1 0h1m3 0h1m1 0h1m1 0h2m1 0h1M1 24.5h1m5 0h1m1 0h1m2 0h1m2 0h3m3 0h1m3 0h2m1 0h2M1 25.5h1m1 0h3m1 0h1m5 0h1m1 0h1m1 0h1m2 0h6m1 0h1m1 0h1M1 26.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h2m2 0h4M1 27.5h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m1 0h1m5 0h1m2 0h1m1 0h1M1 28.5h1m5 0h1m3 0h5m2 0h1m2 0h3m2 0h1m1 0h1M1 29.5h7m1 0h1m1 0h2m1 0h3m1 0h3m2 0h1m2 0h1m1 0h1"/></svg>
+      </div>
+      <p class="tc-cta">📱 Leia o código QR para ver o menu</p>
+      <p class="tc-url">vasco1709274.github.io/menuqr-demo</p>
+    </div>
+    <div class="qr-actions">
+      <button class="btn" type="button" onclick="window.print()">Imprimir cartão de mesa</button>
+      <a class="btn ghost" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Voltar ao menu</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>Menu digital feito por <strong>MenuQR Portugal</strong> — 25€ pagamento único, sem mensalidades.</div>
+  <div class="small">Página de demonstração. Contactos e morada são fictícios.</div>
+</footer>
+
+<script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('section.cat'));
+    function show(id, updateHash) {
+      var found = false;
+      tabs.forEach(function (t) {
+        var on = t.dataset.target === id;
+        if (on) found = true;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+      });
+      if (!found) return false;
+      panels.forEach(function (p) { p.hidden = p.id !== id; });
+      if (updateHash && history.replaceState) history.replaceState(null, '', '#' + id);
+      return true;
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () {
+        show(t.dataset.target, true);
+        var nav = document.querySelector('nav.tabs');
+        if (nav && window.scrollY > nav.offsetTop) window.scrollTo({ top: nav.offsetTop, behavior: 'smooth' });
+      });
+      t.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        var n = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+        tabs[n].focus();
+        show(tabs[n].dataset.target, true);
+      });
+    });
+    var initial = (location.hash || '').replace('#', '');
+    if (initial) show(initial, false);
+  })();
+</script>
+</body>
+</html>
